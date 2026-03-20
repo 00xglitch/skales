@@ -37,6 +37,9 @@ export default function MemoryPage() {
     const [identityCronId, setIdentityCronId] = useState<string | null>(null);
     const [identityCronEnabled, setIdentityCronEnabled] = useState(false);
 
+    // OpenClaw Mind Palace entries (read-only)
+    const [mindPalaceEntries, setMindPalaceEntries] = useState<Array<{ date: string; content: string; source: string; filename: string }>>([]);
+
     // Auto-extracted memories (bi-temporal memory store)
     const [extractedMemories, setExtractedMemories] = useState<ExtractedMemory[]>([]);
     const [scanRunning, setScanRunning] = useState(false);
@@ -146,6 +149,13 @@ export default function MemoryPage() {
             setIdentityCronExists(!!foundCron);
             setIdentityCronId(foundCron?.id || null);
             setIdentityCronEnabled(foundCron?.enabled ?? false);
+
+            // Load OpenClaw Mind Palace entries (best-effort)
+            try {
+                const { readMindPalaceMemories } = await import('@/actions/openclaw');
+                const mpEntries = await readMindPalaceMemories();
+                setMindPalaceEntries(mpEntries);
+            } catch { /* OpenClaw not available */ }
 
         } catch (e) {
             console.error('Failed to load memory data:', e);
@@ -751,6 +761,47 @@ export default function MemoryPage() {
                                 >
                                     <Icon icon={Trash2} size={14} />
                                 </button>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+                )}
+
+                {/* OpenClaw Mind Palace (read-only) */}
+                {mindPalaceEntries.length > 0 && (
+                <section className="rounded-2xl border p-6" style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}>
+                    <div className="flex items-center justify-between mb-4">
+                        <h2 className="text-lg font-semibold flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
+                            <span className="text-xl">🦞</span>
+                            Mind Palace
+                            <span className="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase" style={{ background: 'rgba(249,115,22,0.15)', color: '#f97316' }}>
+                                OpenClaw
+                            </span>
+                        </h2>
+                        <button
+                            onClick={async () => { try { const { readMindPalaceMemories } = await import('@/actions/openclaw'); setMindPalaceEntries(await readMindPalaceMemories()); } catch {} }}
+                            className="text-xs px-3 py-1.5 rounded-lg hover:bg-orange-500/10 text-orange-500 transition-colors border border-orange-500/20"
+                        >
+                            Refresh
+                        </button>
+                    </div>
+                    <div className="space-y-3 max-h-96 overflow-y-auto">
+                        {mindPalaceEntries.map((entry, i) => (
+                            <div key={i} className="p-3 rounded-xl border"
+                                style={{ background: 'var(--background)', borderColor: 'var(--border)' }}>
+                                <div className="flex items-center gap-2 mb-2">
+                                    <span className="text-xs font-bold px-2 py-0.5 rounded-full"
+                                        style={{
+                                            background: entry.source === 'curated-memory' ? 'rgba(132,204,22,0.15)' : 'rgba(249,115,22,0.1)',
+                                            color: entry.source === 'curated-memory' ? '#84cc16' : '#f97316'
+                                        }}>
+                                        {entry.source === 'curated-memory' ? 'Curated Memory' : `Daily Log — ${entry.date}`}
+                                    </span>
+                                    <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{entry.filename}</span>
+                                </div>
+                                <pre className="text-xs whitespace-pre-wrap break-words" style={{ color: 'var(--text-secondary)' }}>
+                                    {entry.content.slice(0, 2000)}{entry.content.length > 2000 ? '\n...(truncated)' : ''}
+                                </pre>
                             </div>
                         ))}
                     </div>

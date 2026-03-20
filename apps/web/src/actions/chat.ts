@@ -2,6 +2,7 @@
 
 import path from 'path';
 import fs from 'fs';
+import { isOpenClawModel, relayToGateway } from './openclaw';
 
 // ============================================================
 // Skales Chat Server Actions — v2.0
@@ -393,11 +394,6 @@ async function callProvider(
         headers['HTTP-Referer'] = 'https://skales.app';
         headers['X-Title'] = 'Skales';
     }
-    // OpenClaw gateway: pass agent ID header for routing
-    if (model.startsWith('openclaw:')) {
-        headers['x-openclaw-agent-id'] = model.replace('openclaw:', '');
-    }
-
     // Bug 29: Custom/local endpoints (Ollama, KoboldCpp, vLLM, LM Studio) can take
     // 5-30 s on cold starts. No timeout was set, so this path could hang forever.
     // Read user-configured timeout for custom endpoints; 15s for cloud providers.
@@ -408,8 +404,6 @@ async function callProvider(
             timeoutMs = ((_s as any).customEndpointTimeout || 120) * 1000;
         } catch { timeoutMs = 120_000; }
     }
-    // Pass user identifier for OpenClaw gateway session persistence
-    const isOpenClaw = model.startsWith('openclaw:');
     const response = await fetch(`${baseUrl}/chat/completions`, {
         method: 'POST',
         headers,
@@ -418,7 +412,6 @@ async function callProvider(
             messages,
             max_tokens: 2048,
             temperature: 0.7,
-            ...(isOpenClaw ? { user: require('os').userInfo().username || 'user' } : {}),
         }),
         signal: AbortSignal.timeout(timeoutMs),
     });
@@ -941,19 +934,31 @@ export async function processMessage(
             }
         } catch { /* non-fatal — continue without capabilities block */ }
 
+        // ── OpenClaw Relay Mode ──────────────────────────────────────────────
+        if (await isOpenClawModel(providerConfig.model)) {
+            const relayMsgs = history.slice(-20).filter(m => m.role !== 'system').map(m => ({ role: m.role, content: m.content }));
+            relayMsgs.push({ role: 'user', content: message });
+            const relay = await relayToGateway(relayMsgs, providerConfig.model!);
+            if (!relay.success) return { success: false, error: relay.error || 'Relay failed' };
+            // Save to session if needed
+            if (options?.sessionId && relay.success) {
+                const session = await loadSession(options.sessionId);
+                if (session) {
+                    const msgSource = options?.msgSource ?? 'browser';
+                    session.messages.push(
+                        { role: 'user', content: message, timestamp: Date.now(), source: msgSource },
+                        { role: 'assistant', content: relay.response || '', timestamp: Date.now(), source: msgSource }
+                    );
+                    await saveSession(session);
+                }
+            }
+            return { success: true, response: relay.response || '', tokensUsed: relay.tokensUsed, model: providerConfig.model, provider };
+        }
+
         // Build messages with system prompt + identity
-        const isOpenClawRelay = providerConfig.model?.startsWith('openclaw:');
         let messages: Array<{ role: string; content: string }>;
 
-        if (isOpenClawRelay) {
-            // OpenClaw relay: no Skales system prompt — gateway handles identity + tools
-            messages = [
-                ...history.slice(-20)
-                    .filter(m => m.role !== 'system') // strip old Skales system messages
-                    .map(m => ({ role: m.role, content: m.content })),
-                { role: 'user', content: message },
-            ];
-        } else {
+        {
             const persona = settings.persona || 'default';
             const systemPrompt = settings.systemPrompt || PERSONA_PROMPTS[persona] || PERSONA_PROMPTS.default;
             const suffixBlock = options?.systemPromptSuffix ? `\n\n${options.systemPromptSuffix}` : '';

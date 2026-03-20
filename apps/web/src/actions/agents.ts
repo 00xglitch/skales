@@ -3,9 +3,9 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import os from 'os';
 
 import { DATA_DIR } from '@/lib/paths';
+import { listOpenClawAgents, upgradeBuiltinAgents } from './openclaw';
 const AGENTS_DIR = path.join(DATA_DIR, 'agents');
 const DEFINITIONS_DIR = path.join(AGENTS_DIR, 'definitions');
 const EXECUTIONS_DIR = path.join(AGENTS_DIR, 'executions');
@@ -29,7 +29,6 @@ export interface AgentDefinition {
     createdAt: number;
     lastUsed?: number;
     isDefault?: boolean; // true for the default OpenClaw agent (or fallback Skales)
-    openclawEquivalent?: string; // Maps to an OpenClaw agent ID (e.g. 'hexforge')
     poweredBy?: string; // Display label when upgraded via OpenClaw (e.g. "Powered by Pixel via OpenClaw")
 }
 
@@ -56,7 +55,6 @@ const BUILTIN_AGENTS: AgentDefinition[] = [
         capabilities: ['code-generation', 'debugging', 'refactoring', 'review'],
         tools: ['code-analysis', 'git'],
         createdAt: Date.now(),
-        openclawEquivalent: 'hexforge', // Pixel — coding profile
     },
     {
         id: 'writer',
@@ -67,7 +65,6 @@ const BUILTIN_AGENTS: AgentDefinition[] = [
         capabilities: ['writing', 'editing', 'research'],
         tools: ['grammar-check', 'research'],
         createdAt: Date.now(),
-        openclawEquivalent: 'luna', // Luna — writing/summarize skills
     },
     {
         id: 'analyst',
@@ -78,7 +75,6 @@ const BUILTIN_AGENTS: AgentDefinition[] = [
         capabilities: ['analysis', 'visualization', 'statistics'],
         tools: ['data-processing', 'charts'],
         createdAt: Date.now(),
-        openclawEquivalent: 'fundbot', // FundBot — data/trend analysis
     },
     {
         id: 'planner',
@@ -89,7 +85,6 @@ const BUILTIN_AGENTS: AgentDefinition[] = [
         capabilities: ['planning', 'organization', 'strategy'],
         tools: ['timeline', 'gantt'],
         createdAt: Date.now(),
-        openclawEquivalent: 'mystro', // Maestro — orchestration
     }
 ];
 
@@ -118,56 +113,12 @@ export async function listAgents(): Promise<AgentDefinition[]> {
         });
     }
 
-    // 3. Load OpenClaw agents from gateway config (if available)
-    try {
-        const openclawConfig = path.join(os.homedir(), '.openclaw', 'openclaw.json');
-        if (fs.existsSync(openclawConfig)) {
-            const oc = JSON.parse(fs.readFileSync(openclawConfig, 'utf-8'));
-            const ocAgents: any[] = oc?.agents?.list || [];
-            for (const a of ocAgents) {
-                const primaryModel = typeof a.model === 'object' ? a.model.primary : (a.model || 'default');
-                const modelShort = primaryModel.replace(/^anthropic\//, '');
-                const emoji = a.identity?.emoji || a.identity?.avatar || '🦞';
-                const name = a.identity?.name || a.name || a.id;
-                const toolsProfile = a.tools?.profile || 'chat';
-                const skills: string[] = Array.isArray(a.skills) ? a.skills : [];
-                // Use openclaw:<agentId> as the model string so the gateway routes correctly
-                agentsMap.set(`oc-${a.id}`, {
-                    id: `oc-${a.id}`,
-                    name,
-                    description: `${modelShort} · ${toolsProfile} tools${skills.length > 0 ? ` · ${skills.length} skills` : ''}`,
-                    emoji,
-                    systemPrompt: '', // Empty — the OpenClaw agent has its own system prompt server-side
-                    model: `openclaw:${a.id}`,
-                    provider: 'custom',
-                    capabilities: ['chat', 'task-delegation', toolsProfile],
-                    tools: skills,
-                    createdAt: Date.now(),
-                    isDefault: a.default === true,
-                });
-            }
-        }
-    } catch { /* OpenClaw not installed — skip */ }
+    // 3. Load OpenClaw agents from centralized module
+    const ocAgents = await listOpenClawAgents();
+    ocAgents.forEach(a => agentsMap.set(a.id, a));
 
     // 4. Upgrade built-in agents with OpenClaw equivalents when available
-    // If a built-in agent has an openclawEquivalent and the corresponding oc-<id> agent
-    // exists, upgrade the built-in to use the OpenClaw model/provider while keeping its
-    // own name, emoji, and description.
-    for (const builtin of BUILTIN_AGENTS) {
-        if (builtin.openclawEquivalent) {
-            const ocId = `oc-${builtin.openclawEquivalent}`;
-            const ocAgent = agentsMap.get(ocId);
-            if (ocAgent) {
-                const existing = agentsMap.get(builtin.id);
-                if (existing && !existing.model?.startsWith('openclaw:')) {
-                    // Upgrade: use OC model/provider but keep built-in identity
-                    existing.model = ocAgent.model; // e.g. "openclaw:hexforge"
-                    existing.provider = ocAgent.provider; // "custom"
-                    existing.poweredBy = `Powered by ${ocAgent.name} via OpenClaw`;
-                }
-            }
-        }
-    }
+    await upgradeBuiltinAgents(agentsMap, ocAgents);
 
     // If no agent is marked default (OpenClaw not installed), mark the first built-in as default
     const agents = Array.from(agentsMap.values());

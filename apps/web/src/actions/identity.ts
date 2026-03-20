@@ -488,5 +488,18 @@ export async function extractMemoriesFromInteraction(
         await saveHumanProfile({ knownFacts: newFacts });
     }
 
+    // ── OpenClaw Mind Palace Sync ─────────────────────────────────
+    // Write extracted memories to the shared mind-palace so OpenClaw agents can see them
+    try {
+        const { syncMemoryToMindPalace, isOpenClawInstalled } = await import('./openclaw');
+        if (await isOpenClawInstalled()) {
+            const humanProfile = await loadHuman();
+            await syncMemoryToMindPalace({
+                userFacts: { ...newFacts, ...(humanProfile?.knownFacts || {}) },
+                recentMemories: [{ content: lastUserMessage.slice(0, 200), timestamp: Date.now() }],
+            });
+        }
+    } catch { /* OpenClaw sync is best-effort */ }
+
     return { success: true, extracted: Object.keys(newFacts) };
 }

@@ -2332,13 +2332,8 @@ export default function ChatPage() {
                     .map(m => {
                         let content = m.content;
                         // For OpenClaw relay: scrub any "Skales" identity from old assistant messages
-                        // so the gateway agent doesn't continue the wrong persona
                         if (isOpenClawRelay && m.role === 'assistant' && typeof content === 'string') {
-                            content = content
-                                .replace(/\bI'm Skales\b/gi, '')
-                                .replace(/\bI am Skales\b/gi, '')
-                                .replace(/\bSkales here\b/gi, '')
-                                .replace(/\bAs Skales\b/gi, '');
+                            content = content.replace(/\b(I'm Skales|I am Skales|Skales here|As Skales)\b/gi, '');
                         }
                         return {
                             role: m.role as string,
