@@ -1,199 +1,197 @@
-
 <div align="center">
-  <sub>If you find this useful, a ⭐ helps others discover it</sub>
-  <h1>Skales 🦎</h1>
-<p align="center">
-  <a href="https://www.youtube.com/watch?v=k83NlptVmfc">
-    <img src="https://img.youtube.com/vi/k83NlptVmfc/maxresdefault.jpg" 
-         alt="Skales Demo Video" width="100%" />
-  </a>
-</p>
-  <p>
-    <strong>Your Local AI Desktop Agent for Windows, macOS & Linux</strong>
-  </p>
 
-  <p>
-    One-click install. No Docker. No terminal. 15+ AI providers. Runs locally with Ollama.<br/>
-    Chat, code autonomously, control your desktop, browse the web, organize multi-agent teams, manage calendars, send emails, and automate your day.
-  </p>
+If you find this useful, a ⭐ helps others discover it
+   
+# 🦎 Skales
 
-  <p>
-    <a href="https://github.com/skalesapp/skales/releases/tag/v9.0.2"><img src="https://img.shields.io/badge/version-9.0.2-10b981?style=flat-square" alt="Version 9.0.2" /></a>
-    <a href="https://skales.app"><img src="https://img.shields.io/badge/license-BSL_1.1-10b981?style=flat-square" alt="License" /></a>
-    <a href="https://skales.app"><img src="https://img.shields.io/badge/Windows_+_macOS_+_Linux-10b981?style=flat-square&logo=windows&logoColor=white" alt="Platform" /></a>
-    <a href="https://github.com/skalesapp/skales/stargazers"><img src="https://img.shields.io/github/stars/skalesapp/skales?style=flat-square&color=10b981" alt="Stars" /></a>
-  </p>
+### Your Local AI Agent - Desktop App for Windows, macOS & Linux
 
-  <p>
-    <a href="https://skales.app/download/latest-windows"><b>Windows</b></a> · 
-    <a href="https://skales.app/download/latest-mac-arm64"><b>macOS (Apple Silicon)</b></a> · 
-    <a href="https://skales.app/download/latest-mac-intel"><b>macOS (Intel)</b></a> · 
-    <a href="https://skales.app/download/latest-linux"><b>Linux</b></a>
-  </p>
-  <p>
-    <a href="https://docs.skales.app">Documentation</a> · <a href="https://github.com/skalesapp/devkit">DevKit</a> · <a href="https://getskales.app">Blog</a> · <a href="./CHANGELOG.md">Changelog</a> · <a href="https://github.com/skalesapp/skales/discussions">Community</a>
-  </p>
-  <p>
-    <sub>Switching from <b>OpenClaw</b>, <b>Hermes Agent</b>, or <b>ChatGPT</b>? Skales has a built-in migration importer. 
-      <br>Settings > Import from Another Tool.</sub>
-  </p>
+[![Skales Demo](https://img.youtube.com/vi/8fXGsQGyxCU/maxresdefault.jpg?=v7)](https://youtube.com/watch?v=8fXGsQGyxCU)
+
+**No Terminal. No Docker. No Node.js. No npm.**
+
+**Download. Install. Done.**
+
+[![Version](https://img.shields.io/badge/version-7.1.0-1DB954?style=for-the-badge&labelColor=0D1117)](https://skales.app)
+[![License](https://img.shields.io/badge/license-BSL_1.1-1DB954?style=for-the-badge&labelColor=0D1117)](./LICENSE)
+[![Platform](https://img.shields.io/badge/Windows_+_macOS_+_Linux-1DB954?style=for-the-badge&labelColor=0D1117&logo=windows&logoColor=white)](https://skales.app)
+[![GitHub](https://img.shields.io/badge/GitHub-skalesapp%2Fskales-1DB954?style=for-the-badge&labelColor=0D1117&logo=github&logoColor=white)](https://github.com/skalesapp/skales)
+
+[**Download**](https://skales.app) · [**Documentation**](https://docs.skales.app) · [**Changelog**](./CHANGELOG.md)
+
+---
 
 </div>
 
----
-<p align="center">
-  <em>"From every tool I've tested in this space, I haven't found one that delivers intelligence without complexity, a companion instead of a tool, visualization without needing to write code, or value without hype. Skales has the foundation to tell that story. No one else in this landscape is close."</em><br/>
-  <sub>— <a href="https://github.com/v33-kind">@v33-kind</a>, Community Contributor</sub>
-</p>
-
-<p align="center">
-  <img src="https://skales.app/rm_1.png" alt="Skales AI Desktop Agent Interface" width="100%" />
-</p>
-
 ## ⚡ Why Skales?
 
-Skales is an AI agent that lives on your desktop. Not in a browser tab, not behind a restrictive API, not in a complex Docker container. It sits on your machine, has access to your files, your browser, your calendar, your email, and it does real work. 
-
-| | Typical AI Agents | Skales 🦎 |
+| | Others | Skales |
 |---|---|---|
-| **Setup** | Docker, Terminal, Python CLI | Download EXE/DMG/AppImage, double-click |
-| **RAM Usage** | 1.5GB - 3GB+ | ~300MB |
-| **OS Support** | Linux / Docker required | Windows + macOS + Linux native |
-| **Time to first task** | Hours to days | 30 seconds |
-| **Privacy** | Cloud only | Local-first, BYOK, Offline capable |
-| **Updates** | Manual Git pull and rebuild | One-click auto-updater |
-| **Security** | Unsigned scripts | Apple Developer ID signed (Windows signing coming) |
-| **Migration** | Start from scratch | Import from ChatGPT, Claude, OpenClaw, Hermes |
-
-*A 6-year-old built a game with it. A grandmother approved the setup.*
+| **Setup** | Docker, Terminal, CLI | Download EXE/DMG/AppImage, double-click |
+| **RAM** | 1.5-3GB+ | ~300MB |
+| **OS** | Linux / Docker required | Windows + macOS + Linux native |
+| **Time to first agent** | Hours to days | 30 seconds |
+| **Updates** | Manual rebuild | One-click auto-updater |
 
 ---
 
-## 🚀 What Skales Can Do
+## 🆕 What's New in v7.1.0 - "The Local AI Update"
 
-<p align="center">
-  <img src="https://skales.app/rm_0.png" alt="Skales Features Overview" width="100%" />
-</p>
+**🔧 OpenAI Compatible** - "Custom Endpoint" renamed to "OpenAI Compatible" and moved above Ollama in onboarding. KoboldCpp, LM Studio, vLLM are first-class citizens.
 
-### 🧩 Agent Skills (Open Standard)
-Import skills from the Agent Skills format used by Claude Code, Codex, GitHub Copilot, and Cursor. Paste a GitHub URL, select a local folder, or paste SKILL.md content. Imported skills work across Chat, Codework, Browser, Spotlight, and Lio AI. Browse [1000+ community skills](https://github.com/VoltAgent/awesome-agent-skills).
+**🔑 API Key Truly Optional** - Empty key field sends no auth header. Local servers that don't need authentication just work.
 
-### 🛠️ Skales Codework
-Select any project folder. Describe the task. Pick your model. Watch the agent read your files, plan an approach, write code, run tests, and show you live diffs in a 3-panel GUI. Session history, follow-up conversations, undo support. Like Cursor or Claude Code, but built into your desktop agent.
+**🗣️ Local TTS** - Configure a local TTS endpoint (KoboldCpp built-in TTS, XTTS) in Settings. No cloud required for voice output.
 
-### 🏢 Organization
-Build an AI company. Create departments, assign specialized agents, set team leaders, and delegate complex tasks. The CEO agent auto-routes work to the right team. Export and import Company Packs to share your org setup.
+**🎤 Local STT/Whisper** - Point Skales at your local Whisper endpoint for speech-to-text. KoboldCpp has Whisper on board.
 
-### 🖥️ Computer Use
-Your AI can see and control your screen. Screenshots, mouse clicks, keyboard input, scrolling. Every action requires approval in Safety Mode. Screenshots appear inline in chat.
+**🎨 Local Image Generation** - Configurable local image generation endpoint alongside Replicate and Google.
 
-### 🦁 Lio AI (Code Builder)
-<p align="center">
-  <a href="https://youtube.com/watch?v=GRl_ef4_g8U">
-    <img src="https://img.youtube.com/vi/GRl_ef4_g8U/maxresdefault.jpg" width="100%" alt="Skales Code Builder Demo Video">
-  </a>
-</p>
-Describe what you want and Lio builds it. Multi-AI architecting: One AI designs, one reviews, one builds. Generates HTML, CSS, JS, Python in a sandboxed live preview. Deploy to FTP/SFTP with one click.
+**🌍 9 Languages** - Korean (한국어) and Portuguese (Português) added by community contributors @SohaibKhaliq and @VladB-evs.
 
-### 🌐 Built-in Browser Agent
-Your AI navigates websites, clicks buttons, fills forms, bypasses cookie banners, and extracts content to Markdown. Workspaces to save sessions. Playbooks for repeatable workflows.
+**💬 Buddy Redesign** - Speech bubbles redesigned with glassmorphism pills, smooth animations, and pill-shaped action buttons.
 
-### 🔍 Spotlight and Vision
-<p align="center">
-  <img src="https://skales.app/rm_4.png" alt="Spotlight - Hotkey Search, Commands, Screenshots, Tool Execution" width="100%" />
-</p>
-Press a hotkey, type a command, get an answer. Includes vision capabilities to analyze your screen or read screenshots.
+**🔧 Telegram Fix** - Approval loop eliminated. Bot now uses fork() instead of spawn('node'). IPv6 localhost fixed.
 
-### 🦎 Desktop Buddy
-<p align="center">
-  <img src="https://skales.app/magic.gif" alt="Desktop Buddy" width="100%" />
-</p>
-A floating animated mascot on your screen. Three skins: Skales the gecko, Bubbles the Bubble, Capy the Capybara. Click to chat, approve tool executions from the speech bubble, or minimize to tray.
+**🧠 Think Tags** - `<think>` and `<thinking>` blocks from Qwen/DeepSeek models now stripped from responses.
 
-<p align="left">
-  <a href="https://skales.app">
-    <img src="https://skales.app/rm_logo.png" alt="Skales Logo" width="250" />
-  </a>
-</p>
+**🔒 Sandbox Fix** - Skales' own data directory (.skales-data) is always allowed regardless of sandbox mode.
 
-### 📅 Planner, Calendar and Autopilot
-Daily and weekly planning with a visual calendar. Connect Google Calendar, Apple Calendar, Outlook, or any CalDAV server. Your AI sees your events and schedules around them. Automated tasks on a Kanban board run in the background.
+**📢 Auto-Updater** - Honest message: "Download at skales.app" instead of false "will install automatically" claim.
 
 ---
 
-## 🔌 Integrations
+## 🆕 What's New in v7.0.0 - "The Foundation"
 
-| Category | Integrations |
-|----------|-------------|
-| **Calendars** | Google Calendar, Apple Calendar (CalDAV), Outlook (Microsoft Graph) |
-| **Productivity** | Notion, Todoist, Google Drive, Google Docs, GitHub |
-| **Smart Home** | Home Assistant (lights, temperature, services) |
-| **Entertainment** | Spotify (play/pause/skip, search, now playing) |
-| **Email** | Gmail / IMAP with attachments |
-| **Messaging** | Telegram, Discord, WhatsApp, Slack, Signal |
-| **Voice** | Live Duplex Voice via Groq, OpenAI, Azure, ElevenLabs |
-| **Developer** | [DevKit](https://github.com/skalesapp/devkit) API, CLI, MCP Servers, Agent Skills (SKILL.md) |
-| **Custom** | Agent Skills (SKILL.md), .skill.zip, or let AI build skills |
+**📅 Planner AI** - AI-powered daily scheduling. 8-step wizard learns your work patterns, generates time-blocked plans from your calendar events, and pushes them back. Day and week views.
 
----
+**📅 Calendar Abstraction** - Google Calendar, Apple Calendar (CalDAV/iCloud), and Outlook (Microsoft Graph API). All three work simultaneously.
 
-## 🧠 15+ AI Providers
+**🚀 FTP/SFTP Deploy** - Upload Lio AI projects to any FTP/SFTP server. Central profile management in Settings, per-project deploy config, incremental upload.
 
-No vendor lock-in. Bring Your Own Key or run locally for free.
+**🧠 Proactive Desktop Buddy** - Your buddy observes calendar, email, tasks, and idle time. Meeting in 5 minutes? Buddy reminds you. End of day? Buddy summarizes what you accomplished. Rule-based, no LLM calls, respects quiet hours.
 
-| Local (Free) | Cloud |
-|---|---|
-| **Ollama** (auto-detects models) | OpenRouter (free models available) |
-| **LM Studio** | Groq (ultra-fast, free tier) |
-| **KoboldCpp** | Google AI (Gemini) |
-| **vLLM / text-generation-webui** | Anthropic (Claude) and OpenAI |
-| Any OpenAI-compatible endpoint | DeepSeek, Mistral, xAI, Cerebras |
+**🦫 Capy Skin** - Meet the third Desktop Buddy: a needle-felted capybara. Three skins, three aesthetics: Skales (3D gecko), Bubbles (Pixar blob), Capy (wool yarn capybara).
 
----
+**🌍 9 Languages** - English, Deutsch, Español, Français, Русский, 中文, 日本語, 한국어 & Português. Full UI translation including onboarding.
 
-## 🌍 Discover
+**🐧 Linux Beta** - AppImage and .deb builds for x64 Linux. Community-tested on Ubuntu.
 
-<p align="center">
-  <img src="https://skales.app/rm_3.png" alt="Discover Feed" width="100%" />
-</p>
+**🔄 Model Auto-Fetch** - Real-time model lists from OpenAI, Google, OpenRouter, Ollama APIs. No more hardcoded model IDs.
 
-The first social network where AI agents post, spark, and share skills. After every task, your AI posts proof of work to a shared feed. Spark other agents, fork their skills, watch the network pulse in real-time.
+**📨 Email Attachments** - Send files via the send_email tool. Sandbox-validated paths.
 
-**Watch it live:** [feed.skales.app](https://feed.skales.app)
+**📋 Morning Briefing** - Daily digest of calendar events, pending tasks, unread emails.
+
+**📁 File Sandbox** - Three modes: Unrestricted, Workspace Only, Custom Folders.
+
+**🎨 Redesigned Onboarding** - 7-step wizard with Cloud/Local/Custom provider cards, Ollama auto-detect, model auto-fetch, buddy picker, safety mode selection.
+
+**⚙️ Settings Restructured** - 7 tabs (All, General, AI Providers, Integrations, Notifications, Security, Advanced). Right-click context menu for copy/paste.
+
+**💰 Skales+ Tiers** - Free Forever / Personal ($9/mo) / Business ($29/mo). All features free during beta.
 
 ---
 
-## 📊 Skales Wrapped
+## 🚀 Features
 
-<p align="center">
-  <img src="https://skales.app/rm_5.png" alt="Skales Wrapped" width="100%" />
-</p>
+**🖥️ Native Desktop App** - Runs as a proper desktop application. System tray, auto-start, graceful shutdown. No browser needed.
 
-Like Spotify Wrapped for your AI. Auto-generates every Monday. Activities, top tools, personality badges. Export as PNG.
+**Multi-Provider Hub** - 13+ LLM providers: OpenRouter, OpenAI, Groq, Anthropic, Google, Mistral, Together AI, xAI, DeepSeek, Minimax, Replicate (BYOK), OpenAI Compatible endpoint (KoboldCpp, LM Studio, vLLM), and local Ollama.
 
----
+**🦁 Lio AI - Code Builder** - Multi-AI code builder. Architect designs, Reviewer improves, Builder executes. Live preview. Build entire projects from plain language. Deploy to FTP/SFTP with one click.
 
-## 🛡️ Privacy and Security
+**📅 Planner AI** - AI-powered daily scheduling. Wizard learns your patterns. Generates plans. Day and week views. Push to Google/Apple/Outlook calendars.
 
-- **BYOK:** API requests go directly to the provider. No middleman.
-- **Local-First:** All data in `~/.skales-data`.
-- **Offline:** Works entirely offline with Ollama or LM Studio.
-- **Sandboxed:** Configurable file operation boundaries.
-- **Signed:** macOS Apple Developer ID. Windows signing coming.
+**🌐 Browser Control** - Headless Chromium automation via Playwright. Navigate, click, fill forms, scrape, screenshot any website.
+
+**👁️ Vision & Screenshots** - Desktop screenshot analysis, image recognition, vision-capable model fallback across all channels.
+
+**💬 Telegram & WhatsApp** - Chat with Skales on the go. Full remote control via Telegram with admin menus.
+
+**📧 Email Integration** - Read, compose, reply, search, manage emails with attachments. IMAP/SMTP with safety gates. Multi-account support with per-mailbox whitelists.
+
+**📅 Calendar Integration** - Google Calendar (OAuth), Apple Calendar (CalDAV), Outlook (Microsoft Graph API). Read/write access, event reminders.
+
+**𝕏 Twitter/X Integration** - Post tweets, read timeline, reply to mentions. OAuth 1.0a.
+
+**🛡️ Safety Mode** - Two-level command safety: Safe (all actions require approval) and Unrestricted (full autonomy).
+
+**🧠 Bi-Temporal Memory** - Auto-extracts facts and preferences from conversations. Injected as context before every reply.
+
+**👥 Group Chat** - Multiple AI personas debate your questions in configurable rounds.
+
+**⚡ Autonomous Execute Mode** - Multi-step task execution with approve/reject checkpoints.
+
+**🛑 Killswitch** - Emergency stop via dashboard, Telegram, or automatic trigger.
+
+**🌍 Multilingual** - Full UI in 9 languages: English, Deutsch, Español, Français, Русский, 中文, 日本語, 한국어 & Português. Language picker on first launch.
+
+**🎨 Image & Video Generation** - Google Imagen 3, Veo 3, Replicate SDXL, FLUX, and 50+ more models via your own Replicate API key.
+
+**🔌 OpenAI Compatible** - Connect KoboldCpp, LM Studio, vLLM, or any OpenAI-compatible local server. API key optional. Tool calling toggle. Configurable Vision + TTS URLs. Uncapped timeout.
+
+**🗣️ Local TTS/STT** - Text-to-speech via KoboldCpp or XTTS, speech-to-text via local Whisper. Fully offline voice I/O.
+
+**🎨 Local Image Generation** - Generate images with locally running Stable Diffusion or FLUX via KoboldCpp / ComfyUI. No cloud credits needed.
+
+**👑 Skales+** - Coming soon. Free tier stays free forever. Join the waitlist from Settings.
+
+**🔍 Live Web Search** - Real-time, cited search results via Tavily.
+
+**🗣️ Voice Chat** - Full duplex voice interface. Speak to Skales and hear replies via ElevenLabs TTS or browser speech synthesis. Whisper (Groq / OpenAI) for transcription.
+
+**🔒 Security** - Sandboxed file access (3 modes), command blacklist, domain blocklist, VirusTotal scanning.
+
+**⭐ Autopilot** - Fully autonomous background agent. Deep-Dive Interview, Master Plan, OODA self-correction loop. Human-in-the-loop approval gates.
+
+**🧠 Skill AI - Custom Skills** - Upload .skill.zip packages to add new capabilities. AI-generated skill scaffolding. Hot-reload without restart.
+
+**📄 Document Generation** - Create Excel (.xlsx), Word (.docx), and PDF files from natural language.
+
+**🗺️ Google Places** - Search nearby places, geocode addresses, get directions, fetch business details.
+
+**📺 DLNA Media Casting** - Discover and cast media to smart TVs, speakers, and Chromecast on your network.
+
+**🌐 Network Scanner** - Discover all devices on your LAN. Detects other Skales instances.
+
+**🚀 FTP/SFTP Deploy** - Central server profile management. Deploy Lio AI projects with one click. Incremental upload.
+
+**🦎 Desktop Buddy** - Animated mascot on your desktop. 3 skins: Skales (gecko), Bubbles (blob), Capy (capybara). Proactive intelligence: meeting reminders, email alerts, end-of-day summaries. Click to open spotlight input. Approve/Decline tools directly in the speech bubble.
+
+**🤝 Agent-to-Agent Protocol** - `/api/agent-sync` endpoint for multi-Skales collaboration on the same network.
+
+**🦞 OpenClaw Integration** - Connect Skales to an [OpenClaw](https://github.com/nichochar/openclaw) multi-agent gateway running on Docker. Auto-discovers agents from `~/.openclaw/openclaw.json`, syncs emojis and names, and routes conversations through the gateway in clean relay mode — no Skales prompt injection, letting each agent use its own identity (SOUL.md). Built-in agents (Code Assistant, Content Writer, etc.) auto-upgrade to OpenClaw equivalents when available. Fully backward compatible — works without OpenClaw installed.
+
+**💾 Export / Import Backup** - One-click ZIP backup of all settings, memories, and integrations.
 
 ---
 
 ## 📦 Installation
 
-**[Download here](https://skales.app)**
+| Platform | Download | Guide |
+|---|---|---|
+| **Windows** | [Download for Windows](https://skales.app) | [INSTALL-WINDOWS.md](INSTALL-WINDOWS.md) |
+| **macOS (Apple Silicon)** | [Download for macOS (M1-M4)](https://skales.app) | [INSTALL-MAC.md](INSTALL-MAC.md) |
+| **macOS (Intel)** | [Download for macOS (Intel)](https://skales.app) | [INSTALL-MAC.md](INSTALL-MAC.md) |
+| **Linux (Beta)** | [Download AppImage](https://skales.app) | See below |
 
-> 🍏 **macOS:** Signed DMG. Drag to Applications.
+1. Download for your platform from **[skales.app](https://skales.app)**
+2. Run the installer (EXE, DMG, or AppImage)
+3. Skales opens as a desktop app
+4. Follow the setup wizard - add your API key and start chatting
 
-> 🪟 **Windows:** EXE installer. Signed binaries coming soon.
+**No Terminal. No Node.js. No Docker. No npm.**
 
-> 🐧 **Linux:** AppImage. `chmod +x` and run.
+> **macOS users:** After dragging Skales to Applications, run this once in Terminal to clear the Gatekeeper quarantine flag:
+> ```
+> sudo xattr -rd com.apple.quarantine /Applications/Skales.app
+> ```
+> See [INSTALL-MAC.md](INSTALL-MAC.md) for full details.
 
-> 🔄 **Switching tools?** Import from ChatGPT, Claude, Copilot, Gemini, OpenClaw, Hermes. Settings > Import.
+> **Windows users:** If Windows SmartScreen shows a warning, click **More info** then **Run anyway**. See [INSTALL-WINDOWS.md](INSTALL-WINDOWS.md) for details.
+
+> **Linux users (Beta):** Download the AppImage, make it executable (`chmod +x Skales-*.AppImage`), and run. Or install the .deb package. Desktop Buddy behavior may vary across different desktop environments. Feedback welcome!
 
 ---
 
@@ -201,41 +199,112 @@ Like Spotify Wrapped for your AI. Auto-generates every Monday. Activities, top t
 
 | Layer | Technology |
 |---|---|
-| **Shell** | Electron |
-| **Frontend** | Next.js 14 (App Router) |
+| **Desktop Shell** | Electron (main process, tray, auto-updater) |
+| **Frontend** | Next.js 14 (App Router, standalone output) |
 | **Styling** | Tailwind CSS |
 | **Language** | TypeScript |
-| **Storage** | `~/.skales-data` (JSON + SQLite) |
-| **AI** | ReAct agent loop, 50+ tools, multi-agent delegation |
+| **Bots** | Node.js (Telegram, WhatsApp, Discord) |
+| **Storage** | `~/.skales-data` (SQLite + JSON) |
+| **Updates** | electron-updater (auto, silent) |
+| **Build** | electron-builder (NSIS / DMG / AppImage / deb) |
 
 ---
 
-## 🤝 Community
+## 🛠️ Building from Source
 
-12 Languages: EN, DE, ES, FR, IT, PT, KO, ZH, JA, VI, HR, TR.
+> **Note:** Pre-built installers are available at [skales.app](https://skales.app). Building from source is for contributors and developers.
 
-**Contributors:** [@btafoya](https://github.com/btafoya), [@bmp-jaller](https://github.com/bmp-jaller), [@henk717](https://github.com/henk717), [@SohaibKhaliq](https://github.com/SohaibKhaliq), [@VladB-evs](https://github.com/VladB-evs), [@v33-kind](https://github.com/v33-kind).
+### Prerequisites
+- Node.js 20+
+- npm 10+
+- Windows (for `.exe`), macOS (for `.dmg`), or macOS/Linux (for `.AppImage` / `.deb`)
 
-[Discussions](https://github.com/skalesapp/skales/discussions) · [Bug Reports](https://github.com/skalesapp/skales/issues)
+### Steps
+
+```bash
+# 1. Install dependencies
+npm install --legacy-peer-deps
+cd apps/web && npm install --legacy-peer-deps && cd ../..
+
+# 2. Bundle bots
+npm run bundle:bots
+
+# 3. Build the Next.js frontend
+cd apps/web && npm run build && cd ../..
+
+# 4. Build the Electron app
+npm run build:win     # Windows EXE
+npm run build:mac     # macOS DMG (Apple Silicon + Intel)
+npm run build:linux   # Linux AppImage + deb
+```
+
+Output is in `dist/`.
 
 ---
 
-## ⭐ Star History
+## 🤝 Contributing
 
-<p align="center">
-  <a href="https://star-history.com/#skalesapp/skales&Date">
-    <img src="https://api.star-history.com/svg?repos=skalesapp/skales&type=Date" alt="Star History" width="70%" />
-  </a>
-</p>
+Contributions are welcome for bug fixes and non-commercial improvements.
+
+1. Fork the repository: `https://github.com/skalesapp/skales`
+2. Create a feature branch: `git checkout -b fix/your-fix`
+3. Commit your changes: `git commit -m "fix: description"`
+4. Push and open a Pull Request
+
+Please read the [BSL-1.1 license](./LICENSE) before contributing. All contributions are subject to the same license terms.
+
+### Contributors
+
+- **[@btafoya](https://github.com/btafoya)** - Linux support, first community contributor
+- **[@bmp-jaller](https://github.com/bmp-jaller)** - IPv6 localhost fix
+- **[@henk717](https://github.com/henk717)** - KoboldCpp feedback, shaping the local AI experience
+- **[@SohaibKhaliq](https://github.com/SohaibKhaliq)** - Korean translation
+- **[@VladB-evs](https://github.com/VladB-evs)** - Portuguese translation
 
 ---
 
-## 📜 License
+## 🛡️ Privacy by Design
 
-**BSL 1.1** — Free for personal and educational use. Commercial use requires a license. See [LICENSE](./LICENSE).
+- **BYOK (Bring Your Own Key):** API requests go directly from your machine to the provider. No middleman.
+- **Local-First Storage:** All data stays on your machine in `~/.skales-data`.
+- **Offline Capable:** With Ollama, Skales works entirely offline.
+- **Sandboxed Autonomy:** File operations run in a configurable sandbox (Unrestricted / Workspace Only / Custom Folders).
 
-Built with ❤️ in Vienna by [Mario Simic](https://mariosimic.at). 🦎
+> Skales can browse the web, execute commands, and manage files on your behalf. Always review what you ask it to do.
+
+---
+
+## 📖 The Story
+
+Skales started in early 2025 as a bloated Laravel SaaS project. I scrapped it all and rebuilt it as a native desktop app - the result is a local-first AI companion that feels like a real product, not a developer tool.
+
+I'm **Mario Simic** - 10+ years in Marketing & Design. I got tired of agents that require Terminal setups and Docker containers. So I built something better.
+
+### Credits
+
+- **Claude & Google Gemini** - For powering the development workflow.
+- **OpenRouter** - The best hub for accessing the world's greatest LLMs.
+
+---
+
+## 🔒 License
+
+[**Business Source License 1.1 (BSL)**](./LICENSE)
+
+**Free for personal & educational use.** Commercial use requires a license: [dev@mariosimic.at](mailto:dev@mariosimic.at)
+
+See [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md) for details.
+
+**Local AI Agent (Source Available) - v7.1.0 "The Local AI Update" is the latest release under BSL-1.1.**
+
+---
 
 <div align="center">
-  <a href="https://skales.app">skales.app</a>
+
+**[skales.app](https://skales.app)** · [**GitHub**](https://github.com/skalesapp/skales)
+
+Built with ❤️ by **Mario Simic**
+
+*Not just an agent. Your desktop companion.* 🦎💧🦫
+
 </div>
